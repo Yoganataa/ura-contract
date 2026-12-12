@@ -4,7 +4,7 @@ The only shared artifact between **Ura** (the private host app) and the **module
 
 It holds no code that runs on its own: no Gradle module, no binaries, no server. It holds the AIDL interface, the metadata schema, the index schema, and the rules both sides follow. Ura and every module copy from a tag of this repo, so a contract change is a reviewable diff instead of a conversation.
 
-Status: **v1 draft.** Contract version 1 is written down and locally compiled; the tag `v1.0.0` has not been cut, Ura has no Module Manager yet, and no module implements it.
+Status: **v1.** Contract version 1 is written down, compiled, and used by Ura's plumbing. No module implements it yet, and Ura has no Module Manager UI.
 
 ## Who depends on this
 
