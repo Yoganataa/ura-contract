@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Yoganataa/ura-contract/main/schema/modules.schema.json",
+  "title": "ura module index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "modules"],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/module"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "name",
+        "repo",
+        "assetPattern",
+        "version",
+        "apkSha256",
+        "signatureSha256",
+        "minContract",
+        "maxContract"
+      ],
+      "properties": {
+        "package": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "assetPattern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "apkSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "signatureSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "minContract": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxContract": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

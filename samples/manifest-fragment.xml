@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manifest entries a module app needs. Classes and resources are examples. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Android 11+ package visibility: lets the module see Ura. -->
+    <queries>
+        <package android:name="me.yoganata.ura" />
+    </queries>
+
+    <application>
+
+        <!-- Ura reads this. The permission it names is declared by Ura, not here. -->
+        <meta-data
+            android:name="me.yoganata.ura.module"
+            android:resource="@xml/ura_module" />
+
+        <service
+            android:name=".ModuleService"
+            android:exported="true"
+            android:permission="me.yoganata.ura.permission.MODULE" />
+
+        <!-- The only launcher entry. Disabling it hides the app without uninstalling it. -->
+        <activity-alias
+            android:name=".Launcher"
+            android:targetActivity=".MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true" />
+
+        <receiver
+            android:name=".UraPresenceReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

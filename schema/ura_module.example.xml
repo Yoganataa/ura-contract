@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/xml/ura_module.xml: point every class at your own package. -->
+<ura-module
+    contractVersionMin="1"
+    contractVersionMax="1"
+    service="me.yoganata.ritsu.ModuleService"
+    launchActivity="me.yoganata.ritsu.MainActivity"
+    launcherAlias="me.yoganata.ritsu.Launcher" />

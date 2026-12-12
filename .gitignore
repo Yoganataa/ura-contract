@@ -1,0 +1,8 @@
+*.pem
+*.key
+*.ed25519
+*.apk
+.gradle/
+build/
+.idea/
+local.properties

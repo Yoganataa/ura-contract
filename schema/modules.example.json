@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "package": "me.yoganata.ritsu",
+      "name": "Ritsu",
+      "repo": "Yoganataa/ritsu",
+      "assetPattern": "ritsu-{version}.apk",
+      "version": "1.0.0",
+      "apkSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "signatureSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "minContract": 1,
+      "maxContract": 1
+    }
+  ]
+}
