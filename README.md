@@ -49,6 +49,18 @@ The `signature` permission is checked on the caller, so Ura always holds it. A d
 
 What does need the release key is the catalogue: Ura installs only APKs whose certificate matches `signatureSha256` in the index.
 
+## Testing before the Module Manager exists
+
+Record Ura as the installer, which is what makes a module managed:
+
+```bash
+adb shell pm install -i me.yoganata.ura -r ritsu-debug.apk
+```
+
+Open Ura while the module is installed. Ura binds every managed module whose range includes contract version 1 and pushes theme and language; the module hides its launcher alias on its next start.
+
+A build installed by plain `adb install` stays standalone and is never bound, which is the normal state for a module from outside the catalogue.
+
 ## What the contract does not cover
 
 - Sharing data between apps. Each app owns its storage.
